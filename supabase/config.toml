@@ -1,0 +1,20 @@
+[auth]
+site_url = "https://www.360jobai.com"
+additional_redirect_urls = [
+  "https://www.360jobai.com/auth/callback",
+  "https://360jobai.com/auth/callback",
+  "https://www.360jobai.com/reset-password",
+  "https://360jobai.com/reset-password"
+]
+
+[auth.email]
+enable_confirmations = true
+
+[auth.phone]
+enable_confirmations = false
+
+[functions.dynamic-sitemap]
+verify_jwt = false
+
+[functions.razorpay_webhook]
+verify_jwt = false

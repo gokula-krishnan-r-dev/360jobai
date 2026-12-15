@@ -1,0 +1,117 @@
+# 360JobAI — Full Platform Reference
+
+> India's #1 AI-powered job portal. Connecting top talent with top employers through intelligent job matching, AI resume building, freelance bidding, and real-time career analytics.
+
+## About 360JobAI
+
+360JobAI is an AI-driven recruitment and career platform headquartered in Kochi, Kerala, India. Founded in 2024, it serves job seekers, freelancers, and employers with machine-learning-powered tools for smarter hiring and career growth.
+
+**Key Stats:**
+- 250,000+ registered professionals
+- 150,000+ active job listings
+- Verified employers across IT, engineering, marketing, design, and more
+- Available on Web, iOS (PWA), and Android (PWA)
+
+**Address:** 3rd Floor, J.C.Chambers, V8, near Donuts Factory, Main Avenue, Panampilly Nagar, Kochi, Kerala 682036, India
+
+---
+
+## Platform Sections
+
+### For Job Seekers
+- Browse and search 150,000+ verified job listings across India
+- AI-powered job matching based on skills, experience, and preferences
+- Smart ATS-optimised resume builder with AI suggestions
+- AI cover letter generator tailored to specific job roles
+- Real-time job alerts via email and push notifications
+- Career analytics dashboard with salary benchmarks and skill gap analysis
+- AI career coach chatbot for interview prep and career planning
+- Job Starter Kit — reward system for completing verified jobs
+
+### For Freelancers
+- Browse freelance projects posted by verified clients
+- Live bid marketplace — submit proposals in real time
+- Micro-task marketplace for quick earning opportunities
+- Freelancer profile and portfolio management
+- Earnings tracker and payment management
+
+### For Employers
+- Post job listings with AI-assisted job description generation
+- Intelligent candidate matching and shortlisting
+- Employer branding via company profile pages
+- Access to 250,000+ candidate profiles
+- Job analytics and applicant tracking
+
+---
+
+## Technology
+
+- **AI Engine:** Real-time job-candidate matching using machine learning
+- **Resume AI:** NLP-based ATS optimisation and suggestion engine
+- **Career Coach:** Large language model (LLM) powered conversational AI
+- **Infrastructure:** Supabase (PostgreSQL + Auth + Realtime + Storage), React + TypeScript, Vite
+- **Integrations:** Firebase (push notifications), Google Tag Manager, Stripe (payments)
+
+---
+
+## Key Pages
+
+- [Home](https://360jobai.com/)
+- [Jobs Search](https://360jobai.com/jobs)
+- [Freelance Projects](https://360jobai.com/freelance)
+- [Companies Directory](https://360jobai.com/companies)
+- [Salary Insights](https://360jobai.com/salary-insights)
+- [AI Resume Builder](https://360jobai.com/resume-builder)
+- [AI Career Coach (Chatbot)](https://360jobai.com/chatbot)
+- [Pricing Plans](https://360jobai.com/pricing)
+- [Job Starter Kit](https://360jobai.com/starter-kit)
+- [Blog](https://360jobai.com/blog)
+- [FAQ](https://360jobai.com/faq)
+- [About](https://360jobai.com/about)
+- [Contact](https://360jobai.com/contact)
+- [Privacy Policy](https://360jobai.com/privacy)
+- [Terms of Service](https://360jobai.com/terms)
+
+---
+
+## Pricing
+
+360JobAI offers a free tier and paid subscription plans. Free users can browse jobs, build a basic resume, and submit up to 3 freelance bids per day. Paid subscribers get:
+- Unlimited job applications and bids
+- Priority AI job matching
+- Advanced resume analytics
+- AI cover letter generation
+- Career coaching sessions
+- Exclusive micro-task opportunities
+
+See full details at: https://360jobai.com/pricing
+
+---
+
+## Legal & Compliance
+
+- [Privacy Policy](https://360jobai.com/privacy)
+- [Terms of Service](https://360jobai.com/terms)
+- Registered Business, India
+- GDPR-compliant data handling for international users
+
+---
+
+## Contact & Support
+
+- **WhatsApp Support:** https://wa.me/918956562443
+- **Website:** https://360jobai.com/contact
+- **Twitter/X:** https://twitter.com/threesixtyjobai
+- **LinkedIn:** https://linkedin.com/company/360jobai
+- **Facebook:** https://facebook.com/360jobai
+
+---
+
+## Sitemaps
+
+- [Main Sitemap](https://360jobai.com/sitemap.xml)
+- [Jobs Sitemap](https://360jobai.com/sitemap-jobs.xml)
+- [Freelance Sitemap](https://360jobai.com/sitemap-freelance.xml)
+- [Freelancers Sitemap](https://360jobai.com/sitemap-freelancers.xml)
+- [Static Pages Sitemap](https://360jobai.com/sitemap-static.xml)
+- [News Sitemap](https://360jobai.com/news-sitemap.xml)

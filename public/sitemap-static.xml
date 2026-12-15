@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  360JobAI — Static Sitemap
+  https://360jobai.com
+  Updated: 2026-06-28
+
+  NOTE: Dynamic entity pages (jobs/:id, company/:id, freelance/:id, freelancer/:id,
+  companies/:slug) should be served via a server-rendered dynamic sitemap endpoint
+  (e.g. /sitemap-jobs.xml, /sitemap-companies.xml) and referenced in a sitemap index.
+  This file covers all static public routes.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+                            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+  <!-- ════════════════════════════════════════════════════
+       PRIORITY 1.0 — Homepage
+       ════════════════════════════════════════════════════ -->
+  <url>
+    <loc>https://360jobai.com/</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- ════════════════════════════════════════════════════
+       PRIORITY 0.9 — Core job & freelance listing pages
+       (updated most frequently — daily/hourly crawl)
+       ════════════════════════════════════════════════════ -->
+  <url>
+    <loc>https://360jobai.com/job-fair</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/jobs</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/freelance</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/companies</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- ════════════════════════════════════════════════════
+       PRIORITY 0.8 — High-value discovery & conversion
+       ════════════════════════════════════════════════════ -->
+  <url>
+    <loc>https://360jobai.com/bidding</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/starter-kit</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/salary-insights</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/pricing</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/register</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ════════════════════════════════════════════════════
+       PRIORITY 0.7 — Community & engagement pages
+       ════════════════════════════════════════════════════ -->
+  <url>
+    <loc>https://360jobai.com/leaderboard</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/refer</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/faq</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ════════════════════════════════════════════════════
+       PRIORITY 0.6 — Brand & informational pages
+       ════════════════════════════════════════════════════ -->
+  <url>
+    <loc>https://360jobai.com/about</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/contact</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/blog</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/blog/ai-job-search-india.html</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/blog/resume-tips-2026.html</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/blog/freelance-jobs-india.html</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/news</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- ════════════════════════════════════════════════════
+       PRIORITY 0.4 — Legal / policy pages
+       ════════════════════════════════════════════════════ -->
+  <url>
+    <loc>https://360jobai.com/terms</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/privacy</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/refund</loc>
+    <lastmod>2026-06-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+
+</urlset>

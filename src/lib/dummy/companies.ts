@@ -1,0 +1,31 @@
+export const BASE_DUMMY_COMPANIES = [
+  {
+    id: 'dummy-1',
+    slug: 'google',
+    logo_url: 'https://logo.clearbit.com/google.com',
+    industry: 'Technology',
+    location: 'Mountain View, CA',
+    employee_count: 156000,
+    avg_rating: 4.8,
+    review_count: 12450,
+    profiles: { company_name: 'Google' },
+    banner_url: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80',
+    tagline: 'Organizing the world\'s information.',
+    description: 'Google is a multinational technology company focusing on search engine technology, online advertising, cloud computing, computer software, quantum computing, e-commerce, artificial intelligence, and consumer electronics.',
+  },
+  {
+    id: 'dummy-2',
+    slug: 'microsoft',
+    logo_url: 'https://logo.clearbit.com/microsoft.com',
+    industry: 'Technology',
+    location: 'Redmond, WA',
+    employee_count: 181000,
+    avg_rating: 4.7,
+    review_count: 15200,
+    profiles: { company_name: 'Microsoft' },
+    banner_url: 'https://images.unsplash.com/photo-1633419461186-7d40a38105ec?auto=format&fit=crop&w=1200&q=80',
+    tagline: 'Empowering every person and organization on the planet.',
+    description: 'Microsoft develops, manufactures, licenses, supports, and sells computer software, consumer electronics, personal computers, and related services.',
+  },
+  // Add a few more as needed or just use these two as fallback.
+];

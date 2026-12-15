@@ -1,0 +1,5 @@
+[functions.dynamic-sitemap]
+# Sitemaps are fetched by search engine crawlers (Googlebot, Bingbot, etc.)
+# which do not send JWT tokens. JWT verification must be disabled for this
+# public endpoint so crawlers can access it without authentication.
+verify_jwt = false

@@ -1,0 +1,100 @@
+{
+  "name": "360JOBAi – AI-Powered Job Portal",
+  "short_name": "360JOBAi",
+  "description": "Find AI-matched jobs, build your resume, and bid on freelance projects — all in one platform.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "id": "360jobai-pwa",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0c0a14",
+  "theme_color": "#7c3aed",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "iarc_rating_id": "e84b072d-71b3-4d3e-86ae-31a8ce4e53b7",
+  "icons": [
+    {
+      "src": "https://360jobai.com/logo192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://360jobai.com/logo192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "https://360jobai.com/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://360jobai.com/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Browse Jobs",
+      "short_name": "Jobs",
+      "description": "Find the latest AI-matched job listings",
+      "url": "/jobs?source=pwa-shortcut",
+      "icons": [{ "src": "https://360jobai.com/favicon.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "My Dashboard",
+      "short_name": "Dashboard",
+      "description": "View your applications and profile",
+      "url": "/dashboard?source=pwa-shortcut",
+      "icons": [{ "src": "https://360jobai.com/favicon.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "Freelance Marketplace",
+      "short_name": "Freelance",
+      "description": "Bid on freelance projects",
+      "url": "/bidding?source=pwa-shortcut",
+      "icons": [{ "src": "https://360jobai.com/favicon.png", "sizes": "512x512", "type": "image/png" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "https://360jobai.com/splash/splash-750x1334.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "360JOBAi — Browse AI-matched jobs on mobile"
+    },
+    {
+      "src": "https://360jobai.com/splash/splash-1242x2208.png",
+      "sizes": "1242x2208",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "360JOBAi — Build your resume with AI"
+    },
+    {
+      "src": "https://360jobai.com/splash/splash-1668x2388.png",
+      "sizes": "1668x2388",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "360JOBAi — Full platform dashboard"
+    }
+  ],
+  "scope_extensions": [
+    { "origin": "https://360jobai.com" },
+    { "origin": "https://www.360jobai.com" }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://360jobai.com/manifest.json"
+    }
+  ],
+  "prefer_related_applications": false
+}

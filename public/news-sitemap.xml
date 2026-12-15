@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  360JobAI — Google News Sitemap
+  https://360jobai.com
+  Updated: 2026-07-28
+
+  This sitemap follows the Google News sitemap specification and only
+  includes news articles published within the last two days.
+  See: https://support.google.com/news/publisher-center/answer/9606710
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+
+  <url>
+    <loc>https://360jobai.com/news/360jobai-launches-ai-powered-job-portal</loc>
+    <news:news>
+      <news:publication>
+        <news:name>360JobAI</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-07-28T09:00:00+05:30</news:publication_date>
+      <news:title>360JobAI Launches AI-Powered Job Portal to Transform Hiring in India</news:title>
+      <news:keywords>360JobAI, AI job portal, recruitment technology, India hiring, freelance marketplace</news:keywords>
+    </news:news>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/news/global-virtual-job-fair-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>360JobAI</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-07-25T10:30:00+05:30</news:publication_date>
+      <news:title>360JobAI to Host Global Virtual Job Fair 2026 with 10,000+ Participating Companies</news:title>
+      <news:keywords>virtual job fair, online career fair, instant interview, hiring event, 360JobAI</news:keywords>
+    </news:news>
+  </url>
+
+  <url>
+    <loc>https://360jobai.com/news/ai-resume-builder-ats-optimization</loc>
+    <news:news>
+      <news:publication>
+        <news:name>360JobAI</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-07-22T14:00:00+05:30</news:publication_date>
+      <news:title>360JobAI Rolls Out Enhanced AI Resume Builder with ATS Optimization</news:title>
+      <news:keywords>AI resume builder, ATS optimization, resume keywords, job application, 360JobAI</news:keywords>
+    </news:news>
+  </url>
+
+</urlset>

@@ -1,0 +1,789 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 360JobAI Design System — Midnight Gold Premium Theme */
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Core palette — deep black base */
+    --background: 260 15% 4%;
+    --foreground: 270 20% 95%;
+    --card: 260 18% 7%;
+    --card-foreground: 270 20% 95%;
+    --popover: 260 18% 7%;
+    --popover-foreground: 270 20% 95%;
+
+    /* Primary: Vivid Purple */
+    --primary: 270 80% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary */
+    --secondary: 260 18% 13%;
+    --secondary-foreground: 270 20% 80%;
+
+    /* Muted */
+    --muted: 260 15% 11%;
+    --muted-foreground: 265 12% 50%;
+
+    /* Accent: Bright Violet */
+    --accent: 285 75% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Status semantic tokens */
+    --success: 142 76% 46%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 95% 55%;
+    --warning-foreground: 260 15% 4%;
+    --info: 200 90% 52%;
+    --info-foreground: 260 15% 4%;
+
+    /* Borders & inputs */
+    --border: 265 18% 16%;
+    --input: 260 16% 11%;
+    --ring: 270 80% 62%;
+
+    /* Charts */
+    --chart-1: 270 80% 62%;
+    --chart-2: 285 75% 65%;
+    --chart-3: 200 90% 52%;
+    --chart-4: 142 76% 46%;
+    --chart-5: 0 72% 55%;
+
+    /* Sidebar */
+    --sidebar-background: 260 20% 3%;
+    --sidebar-foreground: 270 20% 88%;
+    --sidebar-primary: 270 80% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 260 18% 10%;
+    --sidebar-accent-foreground: 270 20% 88%;
+    --sidebar-border: 265 18% 12%;
+    --sidebar-ring: 270 80% 62%;
+
+    /* Gradients — black → deep purple */
+    --gradient-primary: linear-gradient(135deg, hsl(260 20% 3%), hsl(265 25% 7%), hsl(268 45% 12%), hsl(270 70% 22%));
+    --gradient-ai: linear-gradient(135deg, hsl(260 20% 4%), hsl(265 35% 9%), hsl(270 55% 16%), hsl(270 75% 28%));
+    --gradient-card: linear-gradient(180deg, hsl(260 18% 9%), hsl(260 18% 5%));
+    --gradient-background: linear-gradient(180deg, hsl(260 15% 4%), hsl(260 20% 3%));
+
+    /* Shadows — purple-tinted */
+    --shadow-card: 0 1px 4px rgba(139,92,246,0.12), 0 1px 2px rgba(0,0,0,0.6);
+    --shadow-hover: 0 4px 20px rgba(139,92,246,0.28), 0 2px 8px rgba(0,0,0,0.6);
+    --shadow-overlay: 0 8px 40px rgba(139,92,246,0.30);
+    --shadow-glow: 0 0 24px rgba(139,92,246,0.35);
+  }
+
+  /* Light mode — soft lavender white with purple AI accents */
+  .light {
+    --background: 265 30% 98%;
+    --foreground: 260 30% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 260 30% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 260 30% 10%;
+    --primary: 270 75% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 265 25% 92%;
+    --secondary-foreground: 260 20% 20%;
+    --muted: 265 20% 92%;
+    --muted-foreground: 260 15% 46%;
+    --accent: 285 70% 58%;
+    --accent-foreground: 0 0% 100%;
+    --border: 265 20% 84%;
+    --input: 265 20% 84%;
+    --ring: 270 75% 55%;
+
+    /* Charts (Light Mode) */
+    --chart-1: 270 75% 55%;
+    --chart-2: 285 70% 58%;
+    --chart-3: 200 90% 45%;
+    --chart-4: 142 76% 40%;
+    --chart-5: 0 72% 55%;
+
+    /* Sidebar */
+    --sidebar-background: 260 25% 10%;
+    --sidebar-foreground: 270 20% 90%;
+    --sidebar-primary: 270 80% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 260 20% 16%;
+    --sidebar-accent-foreground: 270 20% 90%;
+    --sidebar-border: 265 18% 18%;
+    --sidebar-ring: 270 80% 62%;
+    --gradient-primary: linear-gradient(135deg, hsl(260 25% 8%), hsl(265 40% 14%), hsl(270 70% 32%));
+    --gradient-ai: linear-gradient(135deg, hsl(260 25% 10%), hsl(265 45% 18%), hsl(270 65% 30%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(265 25% 97%));
+    --gradient-background: linear-gradient(180deg, hsl(265 30% 98%), hsl(265 20% 96%));
+    --shadow-card: 0 1px 3px rgba(139,92,246,0.10), 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-hover: 0 4px 12px rgba(139,92,246,0.20), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-overlay: 0 8px 32px rgba(139,92,246,0.18);
+    --shadow-glow: 0 0 16px rgba(139,92,246,0.20);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv02','cv03','cv04','cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Prevent page-level horizontal scroll — fix overflow at source */
+    overflow-x: hidden;
+    min-width: 320px;
+  }
+
+  /* Consistent heading tracking */
+  h1, h2, h3, h4, h5, h6 { letter-spacing: -0.015em; }
+
+  /* Paragraph max-width for body text readability */
+  p.prose { max-width: 65ch; }
+
+  /* Grayscale / eye-comfort mode — desaturates the entire page */
+  html.grayscale-mode { filter: grayscale(1); }
+
+  /* Scrollbar */
+  * { scrollbar-width: thin; scrollbar-color: hsl(var(--border)) transparent; }
+  *::-webkit-scrollbar { width: 6px; background: transparent; }
+  *::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+
+  /* Responsive images — prevent overflow */
+  img, svg, video { max-width: 100%; height: auto; }
+
+  /* Ensure inputs don't overflow on small screens */
+  input, select, textarea { max-width: 100%; }
+}
+
+@layer utilities {
+  /* ── RentMySkill page section headings ──────────────────────────── */
+  .rms-page-title {
+    @apply text-2xl font-extrabold tracking-tight leading-tight;
+  }
+  .rms-section-label {
+    @apply text-[10px] font-bold uppercase tracking-widest text-primary mb-1;
+  }
+  .rms-section-heading {
+    @apply text-2xl font-extrabold tracking-tight;
+  }
+  .rms-card {
+    @apply rounded-xl border border-border bg-card/70 shadow-card hover:shadow-hover transition-shadow duration-200;
+  }
+  .rms-tag {
+    @apply text-[10px] bg-muted/70 text-muted-foreground rounded-md px-2 py-0.5 border border-border/50;
+  }
+
+  .gradient-text {
+    background: var(--gradient-ai);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .ai-pulse {
+    animation: ai-pulse 2s ease-in-out infinite;
+  }
+  @keyframes ai-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  @keyframes ticker-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  /* AI heading shimmer sweep — purple */
+  @keyframes ai-shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
+  }
+  .ai-shimmer-text {
+    background: linear-gradient(
+      90deg,
+      hsl(270 60% 80%) 0%,
+      hsl(280 90% 92%) 30%,
+      hsl(270 80% 88%) 50%,
+      hsl(280 90% 92%) 70%,
+      hsl(270 60% 80%) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: ai-shimmer 3.5s linear infinite;
+  }
+
+  /* Typewriter accent glow — purple */
+  @keyframes glow-pulse {
+    0%, 100% { text-shadow: 0 0 12px hsl(270 80% 70% / 0.7), 0 0 30px hsl(270 80% 62% / 0.4); }
+    50%       { text-shadow: 0 0 20px hsl(270 80% 80% / 0.9), 0 0 50px hsl(270 80% 65% / 0.6); }
+  }
+  .ai-glow-text {
+    animation: glow-pulse 2.5s ease-in-out infinite;
+    color: hsl(var(--accent));
+    display: inline-block;
+  }
+
+  /* Scanning line on badge */
+  @keyframes scan-line {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(250%); }
+  }
+  .ai-scan::after {
+    content: '';
+    position: absolute;
+    inset-y: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.3), transparent);
+    animation: scan-line 2.4s ease-in-out infinite;
+  }
+
+  /* Floating particle dots */
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0px); opacity: 0.6; }
+    50%       { transform: translateY(-8px); opacity: 1; }
+  }
+
+  /* Circuit border glow — purple */
+  @keyframes border-glow {
+    0%, 100% { box-shadow: 0 0 0 1px hsl(270 80% 62% / 0.3), 0 0 12px hsl(270 80% 62% / 0.15); }
+    50%       { box-shadow: 0 0 0 1px hsl(270 80% 70% / 0.6), 0 0 24px hsl(270 80% 62% / 0.35); }
+  }
+  .ai-border-glow {
+    animation: border-glow 3s ease-in-out infinite;
+  }
+
+  /* ── Navbar AI-feel animated background — midnight gold ─────────────────── */
+  @keyframes nav-ai-bg {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .nav-bg-animated {
+    background: linear-gradient(
+      130deg,
+      hsl(220 20% 4%),
+      hsl(220 18% 6%),
+      hsl(28 30% 6%),
+      hsl(38 40% 7%),
+      hsl(20 30% 6%),
+      hsl(220 20% 4%)
+    );
+    background-size: 300% 300%;
+    animation: nav-ai-bg 12s ease infinite;
+  }
+
+  /* Navbar AI gradient border glow */
+  @keyframes nav-border-shimmer {
+    0%   { background-position: -100% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .nav-ai-border {
+    position: relative;
+  }
+  .nav-ai-border::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(38 95% 52% / 0.40), hsl(20 90% 58% / 0.55), hsl(38 95% 52% / 0.40), transparent);
+    background-size: 200% 100%;
+    animation: nav-border-shimmer 4s linear infinite;
+    pointer-events: none;
+  }
+
+  /* Active nav link indicator */
+  .nav-link-ai {
+    position: relative;
+    transition: color 200ms ease, text-shadow 200ms ease;
+  }
+  .nav-link-ai::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, hsl(192 100% 50%), hsl(271 91% 65%));
+    border-radius: 999px;
+    box-shadow: 0 0 8px hsl(192 100% 50% / 0.7);
+    transition: width 200ms ease;
+  }
+  .nav-link-ai:hover {
+    color: hsl(192 100% 70%);
+    text-shadow: 0 0 10px hsl(192 100% 50% / 0.6);
+  }
+  .nav-link-ai[data-active='true'] {
+    color: hsl(192 100% 65%);
+    text-shadow: 0 0 12px hsl(192 100% 50% / 0.75);
+  }
+  .nav-link-ai[data-active='true']::after {
+    width: 100%;
+  }
+
+  /* Live feed — new item entrance */
+  @keyframes live-feed-in {
+    0%   { opacity: 0; transform: translateY(-12px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0)     scale(1);    }
+  }
+  .live-feed-new {
+    animation: live-feed-in 0.3s ease-out both;
+  }
+
+  /* Scrollbar hide utility */
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+
+  /* ── Live activity ticker scroll ────────────────────────────────────────── */
+  @keyframes activity-ticker-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── Bid count live-increment flash ─────────────────────────────────────── */
+  @keyframes bid-count-flash {
+    0%   { transform: scale(1);    color: inherit; }
+    25%  { transform: scale(1.35); color: hsl(var(--primary)); }
+    60%  { transform: scale(1.18); color: hsl(var(--primary)); }
+    100% { transform: scale(1);    color: inherit; }
+  }
+  .bid-count-flash {
+    animation: bid-count-flash 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  /* ── Bid card critical pulse — fires when < 10 min left in bid window ───── */
+  @keyframes critical-border-pulse {
+    0%, 100% {
+      box-shadow: 0 0 0 1px hsl(0 72% 55% / 0.55), 0 0 10px hsl(0 72% 55% / 0.20);
+      border-color: hsl(0 72% 55% / 0.55);
+    }
+    50% {
+      box-shadow: 0 0 0 2px hsl(0 72% 55% / 0.90), 0 0 22px hsl(0 72% 55% / 0.45);
+      border-color: hsl(0 72% 55% / 0.95);
+    }
+  }
+  .bid-card-critical {
+    animation: critical-border-pulse 1.2s ease-in-out infinite;
+  }
+
+  /* ── Hero background layers ─────────────────────────────────────────────── */
+  /* Faint dot-grid overlay — gold tint */
+  .hero-grid {
+    background-image: radial-gradient(circle, hsl(270 80% 62% / 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Blurred color orbs — purple/violet */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.42;
+    pointer-events: none;
+  }
+  .hero-orb-1 {
+    width: 480px; height: 480px;
+    top: -120px; left: -100px;
+    background: radial-gradient(circle, hsl(270 80% 55%), transparent 70%);
+    animation: orb-drift 12s ease-in-out infinite;
+  }
+  .hero-orb-2 {
+    width: 360px; height: 360px;
+    top: 60px; right: -80px;
+    background: radial-gradient(circle, hsl(285 75% 60%), transparent 70%);
+    animation: orb-drift 15s ease-in-out infinite reverse;
+  }
+  .hero-orb-3 {
+    width: 280px; height: 280px;
+    bottom: -60px; left: 40%;
+    background: radial-gradient(circle, hsl(255 65% 45%), transparent 70%);
+    animation: orb-drift 10s ease-in-out infinite 3s;
+  }
+  @keyframes orb-drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(20px, -30px) scale(1.08); }
+    66%       { transform: translate(-15px, 20px) scale(0.94); }
+  }
+
+  /* Floating glass cards */
+  .hero-float-card {
+    background: hsl(0 0% 100% / 0.08);
+    border: 1px solid hsl(0 0% 100% / 0.14);
+    border-radius: 16px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px hsl(0 0% 0% / 0.25), inset 0 1px 0 hsl(0 0% 100% / 0.1);
+    animation: hero-float 6s ease-in-out infinite;
+  }
+  @keyframes hero-float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  /* Floating glass search card — purple accent border */
+  .hero-search-card {
+    background: hsl(0 0% 100% / 0.06);
+    border: 1.5px solid hsl(270 80% 62% / 0.28);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow:
+      0 0 0 1px hsl(270 80% 62% / 0.15),
+      0 0 32px hsl(270 80% 62% / 0.18),
+      0 0 64px hsl(285 75% 65% / 0.12),
+      0 8px 32px hsl(0 0% 0% / 0.40),
+      inset 0 1px 0 hsl(0 0% 100% / 0.12);
+    transition: box-shadow 0.3s ease;
+  }
+  .hero-search-card:focus-within {
+    box-shadow:
+      0 0 0 2px hsl(270 80% 62% / 0.55),
+      0 0 48px hsl(270 80% 62% / 0.32),
+      0 0 96px hsl(285 75% 65% / 0.20),
+      0 8px 40px hsl(0 0% 0% / 0.45),
+      inset 0 1px 0 hsl(0 0% 100% / 0.18);
+    border-color: hsl(270 80% 62% / 0.60);
+  }
+
+  /* ── Light-mode hero overrides ─────────────────────────────────────────── */
+  .light .ai-shimmer-text {
+    background: linear-gradient(
+      90deg,
+      hsl(270 75% 62%) 0%,
+      hsl(280 85% 78%) 25%,
+      hsl(270 80% 72%) 50%,
+      hsl(280 85% 78%) 75%,
+      hsl(270 75% 62%) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .light .ai-glow-text {
+    color: hsl(270 80% 65%);
+    animation: glow-pulse-light 2.5s ease-in-out infinite;
+  }
+  @keyframes glow-pulse-light {
+    0%, 100% { text-shadow: 0 0 14px hsl(270 80% 65% / 0.9), 0 0 35px hsl(270 75% 55% / 0.5); }
+    50%       { text-shadow: 0 0 24px hsl(270 80% 75% / 1),   0 0 55px hsl(270 75% 62% / 0.7); }
+  }
+
+  .light .ai-border-glow {
+    animation: border-glow-light 3s ease-in-out infinite;
+  }
+  @keyframes border-glow-light {
+    0%, 100% { box-shadow: 0 0 0 1px hsl(270 80% 62% / 0.4), 0 0 14px hsl(270 80% 62% / 0.2); }
+    50%       { box-shadow: 0 0 0 1px hsl(270 80% 70% / 0.7), 0 0 28px hsl(270 80% 62% / 0.45); }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TABLET PORTRAIT OVERRIDES  (768px – 1180px, portrait only)
+   Scope: compact layout only on portrait tablets. Landscape tablets and
+   all widths ≥900px landscape use the full desktop UI (no overrides).
+   Mobile (<768px) and desktop (>1180px) are NOT affected.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 1180px) and (orientation: portrait) {
+
+  /* ── Navbar ── */
+  header[class*="fixed"] {
+    top: 8px !important;
+  }
+  header[class*="fixed"] > div {
+    height: 48px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .nav-link-ai {
+    font-size: 11px !important;
+    padding: 4px 6px !important;
+  }
+
+  /* ── Hero section ── */
+  section[class*="bg-gradient-primary"] {
+    min-height: 420px !important;
+  }
+  section[class*="bg-gradient-primary"] > div[class*="relative z-10"] {
+    padding-top: 56px !important;
+    padding-bottom: 32px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    max-width: 680px !important;
+  }
+  section[class*="bg-gradient-primary"] h1 {
+    font-size: 1.75rem !important;
+    line-height: 1.15 !important;
+    margin-bottom: 10px !important;
+  }
+  section[class*="bg-gradient-primary"] p {
+    font-size: 0.875rem !important;
+    margin-bottom: 16px !important;
+  }
+  section[class*="bg-gradient-primary"] input[class*="h-14"] {
+    height: 44px !important;
+  }
+  section[class*="bg-gradient-primary"] button[type="submit"] {
+    height: 40px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    font-size: 13px !important;
+  }
+  section[class*="bg-gradient-primary"] .flex > a > button[class*="h-12"] {
+    height: 40px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    font-size: 12px !important;
+  }
+  section[class*="bg-gradient-primary"] .flex-wrap[class*="gap-4"] {
+    gap: 16px !important;
+  }
+  .hero-orb-1 { width: 300px !important; height: 300px !important; }
+  .hero-orb-2 { width: 240px !important; height: 240px !important; }
+  .hero-orb-3 { width: 180px !important; height: 180px !important; }
+
+  /* ── Section headings ── */
+  h2[class*="text-2xl"],
+  h2[class*="text-3xl"],
+  h2[class*="md:text-3xl"] {
+    font-size: 1.25rem !important;
+  }
+  h2[class*="text-xl"] {
+    font-size: 1.125rem !important;
+  }
+
+  /* ── Section vertical padding ── */
+  section[class*="py-14"],
+  section[class*="py-12"],
+  section[class*="py-16"] {
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+  section[class*="py-8"] {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+  }
+
+  /* ── Live Activity Counters ── */
+  [class*="text-3xl"][class*="font-extrabold"],
+  [class*="md:text-4xl"][class*="font-extrabold"] {
+    font-size: 1.75rem !important;
+  }
+  [class*="p-8"][class*="text-center"][class*="gap-1"] {
+    padding: 20px 16px !important;
+  }
+
+  /* ── Browse by Industry grid ── */
+  .grid[class*="md:grid-cols-3"][class*="gap-3"] > a {
+    padding: 12px !important;
+  }
+  .grid[class*="md:grid-cols-3"][class*="gap-3"] > a > div[class*="h-10"] {
+    height: 36px !important;
+    width: 36px !important;
+    font-size: 15px !important;
+  }
+  .grid[class*="md:grid-cols-3"][class*="gap-3"] p[class*="text-xs"] {
+    font-size: 11px !important;
+  }
+
+  /* ── Job stats strip ── */
+  .grid[class*="md:grid-cols-4"] [class*="text-xl"][class*="font-bold"] {
+    font-size: 1.1rem !important;
+  }
+
+  /* ── Employer CTA + AI banner inner padding ── */
+  [class*="p-10"], [class*="md:p-10"] { padding: 24px !important; }
+  [class*="p-8"],  [class*="md:p-8"]  { padding: 20px !important; }
+
+  /* ── Card gaps ── */
+  .gap-6[class*="md:flex-row"] { gap: 16px !important; }
+  .gap-4 { gap: 12px !important; }
+
+  /* ── Max-width containers ── */
+  .max-w-6xl { max-width: 960px !important; padding-left: 20px !important; padding-right: 20px !important; }
+  .max-w-5xl { max-width: 820px !important; padding-left: 20px !important; padding-right: 20px !important; }
+  .max-w-3xl { max-width: 640px !important; }
+
+  /* ── Prevent horizontal overflow ── */
+  body, #root { overflow-x: hidden !important; }
+  img, video, iframe { max-width: 100% !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   iPAD / TABLET LANDSCAPE DESKTOP MODE  (900px+ landscape)
+   Force the full desktop UI — no mobile chrome, no compressed layout.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 900px) and (orientation: landscape) {
+  /* Bottom nav must never appear in landscape */
+  nav[class*="fixed bottom-0"] {
+    display: none !important;
+  }
+  /* Remove the bottom padding reserved for the mobile bottom nav */
+  main[class*="pb-20"] {
+    padding-bottom: 0 !important;
+  }
+  /* Restore full desktop header height & spacing */
+  header[class*="fixed"] {
+    top: 0 !important;
+  }
+  header[class*="fixed"] > div {
+    height: 64px !important;
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+  }
+  /* Restore full desktop hero */
+  section[class*="bg-gradient-primary"] {
+    min-height: 600px !important;
+  }
+  section[class*="bg-gradient-primary"] > div[class*="relative z-10"] {
+    padding-top: 80px !important;
+    padding-bottom: 64px !important;
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+    max-width: 1280px !important;
+  }
+  section[class*="bg-gradient-primary"] h1 {
+    font-size: clamp(2rem, 3.5vw, 4.2rem) !important;
+    line-height: 1.1 !important;
+    margin-bottom: 16px !important;
+  }
+  section[class*="bg-gradient-primary"] p {
+    font-size: 1rem !important;
+    margin-bottom: 24px !important;
+  }
+  section[class*="bg-gradient-primary"] input[class*="h-14"] {
+    height: 56px !important;
+  }
+  section[class*="bg-gradient-primary"] button[type="submit"] {
+    height: 48px !important;
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+    font-size: 15px !important;
+  }
+  /* Restore hero orbs */
+  .hero-orb-1 { width: 500px !important; height: 500px !important; }
+  .hero-orb-2 { width: 380px !important; height: 380px !important; }
+  .hero-orb-3 { width: 280px !important; height: 280px !important; }
+  /* Restore section headings */
+  h2[class*="text-2xl"],
+  h2[class*="text-3xl"],
+  h2[class*="md:text-3xl"] {
+    font-size: revert !important;
+  }
+  h2[class*="text-xl"] {
+    font-size: revert !important;
+  }
+  /* Restore section padding */
+  section[class*="py-14"],
+  section[class*="py-12"],
+  section[class*="py-16"],
+  section[class*="py-8"] {
+    padding-top: revert !important;
+    padding-bottom: revert !important;
+  }
+  /* Restore containers */
+  .max-w-6xl, .max-w-5xl, .max-w-3xl {
+    max-width: revert !important;
+    padding-left: revert !important;
+    padding-right: revert !important;
+  }
+  /* Restore counter sizes */
+  [class*="text-3xl"][class*="font-extrabold"],
+  [class*="md:text-4xl"][class*="font-extrabold"] {
+    font-size: revert !important;
+  }
+  [class*="p-8"][class*="text-center"][class*="gap-1"] {
+    padding: revert !important;
+  }
+  /* Restore card padding */
+  [class*="p-10"], [class*="md:p-10"],
+  [class*="p-8"],  [class*="md:p-8"] {
+    padding: revert !important;
+  }
+  /* Restore card gaps */
+  .gap-6[class*="md:flex-row"] { gap: revert !important; }
+  .gap-4 { gap: revert !important; }
+}
+
+/* ── Responsive Grid Utilities ─────────────────────────────────────────────── */
+/* Use these classes for consistent responsive card grids */
+.grid-responsive-3 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+.grid-responsive-2 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .grid-responsive-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-responsive-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .grid-responsive-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Container system */
+.container-responsive {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 768px) {
+  .container-responsive {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container-responsive {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* ── Job Starter Kit animations ────────────────────────────────────────────── */
+@keyframes shimmer-bar {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes border-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Unlocked card — pulsing glow ring */
+.starter-kit-unlocked {
+  animation: kit-glow 3s ease-in-out infinite;
+}
+
+@keyframes kit-glow {
+  0%, 100% { box-shadow: 0 0 0 1px hsl(270 80% 60%/0.15), 0 0 40px hsl(270 80% 55%/0.25), 0 8px 32px hsl(0 0% 0%/0.5); }
+  50%       { box-shadow: 0 0 0 1px hsl(270 80% 60%/0.35), 0 0 60px hsl(270 80% 55%/0.40), 0 8px 40px hsl(0 0% 0%/0.55); }
+}

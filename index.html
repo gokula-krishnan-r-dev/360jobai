@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1, viewport-fit=cover" />
+
+    <!-- ══════════════════════════════════════════════════════
+         PERFORMANCE — Early connection hints
+         Preconnect eliminates DNS + TCP + TLS round-trips for the most
+         critical third-party origins before the browser parses <body>.
+    ══════════════════════════════════════════════════════ -->
+    <!-- Supabase API (all DB + auth + realtime calls) -->
+    <link rel="preconnect" href="https://cgllthcndpakmetixgyq.supabase.co" crossorigin="anonymous" />
+    <link rel="dns-prefetch" href="https://cgllthcndpakmetixgyq.supabase.co" />
+    
+    <!-- Platform CDN for Assets (JS/CSS) -->
+    <link rel="preconnect" href="https://miaoda-op-sourcecode.s3.us-west-2.amazonaws.com" crossorigin="anonymous" />
+    <link rel="dns-prefetch" href="https://miaoda-op-sourcecode.s3.us-west-2.amazonaws.com" />
+    
+    <!-- Font optimization for the injected miaoda styles -->
+    <link rel="preconnect" href="https://miaoda-font.cdn.bcebos.com" crossorigin="anonymous" />
+    <link rel="dns-prefetch" href="https://miaoda-font.cdn.bcebos.com" />
+    
+    <!-- Google Tag Manager / Ads -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+    <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
+
+    <!-- ══════════════════════════════════════════════════════
+         SECURITY HEADERS (set via HTTP headers on CDN/server — see vercel.json / _headers)
+         The CSP is intentionally NOT set as a meta tag here because the platform
+         serves JS/CSS bundles from external CDN origins (S3, font CDNs) that must
+         be allowed, and a meta-tag CSP cannot be updated without a code deploy.
+    ══════════════════════════════════════════════════════ -->
+    <!-- Security headers (also enforced via HTTP headers on the CDN/server layer) -->
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <!-- Permissions-Policy: disable sensitive browser APIs not used by this app -->
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()" />
+
+    <!-- ══════════════════════════════════════════════════════
+         FAVICON & TOUCH ICONS — 360JobAI
+    ══════════════════════════════════════════════════════ -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" fetchpriority="low" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/logo192.png" fetchpriority="low" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" fetchpriority="low" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="msapplication-TileImage" content="/logo192.png" />
+    <meta name="msapplication-TileColor" content="#7c3aed" />
+
+    <!-- ══════════════════════════════════════════════════════
+         iOS PWA SPLASH SCREENS
+         Apple requires one <link> per device size (portrait).
+         background: #0c0a14 matches the app's dark theme.
+    ══════════════════════════════════════════════════════ -->
+    <!-- apple-mobile-web-app-capable is required for iOS splash screens below.
+         Note: this only affects standalone PWA mode (when added to home screen).
+         It does NOT affect normal browser sessions on iPad/iPhone. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+          href="/splash/splash-640x1136.png" />
+    <!-- iPhone 8 / SE 2nd & 3rd gen (375×667 @2x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+          href="/splash/splash-750x1334.png" />
+    <!-- iPhone 8 Plus (414×736 @3x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+          href="/splash/splash-1242x2208.png" />
+    <!-- iPhone X / XS / 11 Pro (375×812 @3x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+          href="/splash/splash-1125x2436.png" />
+    <!-- iPhone XR / 11 (414×896 @2x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+          href="/splash/splash-828x1792.png" />
+    <!-- iPhone XS Max / 11 Pro Max (414×896 @3x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+          href="/splash/splash-1242x2688.png" />
+    <!-- iPhone 12 / 13 / 14 (390×844 @3x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+          href="/splash/splash-1170x2532.png" />
+    <!-- iPhone 12 / 13 / 14 Pro Max (428×926 @3x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+          href="/splash/splash-1284x2778.png" />
+    <!-- iPhone 14 Pro (393×852 @3x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+          href="/splash/splash-1179x2556.png" />
+    <!-- iPhone 14 Pro Max (430×932 @3x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+          href="/splash/splash-1290x2796.png" />
+    <!-- iPad Mini 6th gen (744×1133 @2x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+          href="/splash/splash-1488x2266.png" />
+    <!-- iPad Air / Pro 11" (834×1194 @2x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+          href="/splash/splash-1668x2388.png" />
+    <!-- iPad Pro 12.9" (1024×1366 @2x) -->
+    <link rel="apple-touch-startup-image"
+          media="screen and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"
+          href="/splash/splash-2048x2732.png" />
+
+    <!-- ══════════════════════════════════════════════════════
+         PRIMARY SEO — CORPORATE GRADE
+    ══════════════════════════════════════════════════════ -->
+    <title>360JobAI — India's #1 AI-Powered Job Portal</title>
+    <meta name="description" content="360JobAI is India's leading AI-powered recruitment platform. Connect top talent with top employers using intelligent job matching, AI resume builder, live bid marketplace, and real-time career analytics. Trusted by 250,000+ professionals across India." />
+    <meta name="keywords" content="360jobai, 360 job ai, 360Job AI, 360 JobAI, AI job portal India, jobs in India, job search platform, AI recruitment, resume builder India, freelance projects India, IT jobs Kochi, Kerala jobs, job matching AI, career platform, hire talent India, employer hiring platform, work from home India, tech jobs India, software jobs Bangalore, Mumbai jobs, Delhi NCR jobs, job alerts India, AI career guidance" />
+    <meta name="author" content="360JobAI — AI Recruitment & Career Platform" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://360jobai.com/" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- hreflang — English for India (primary) and global fallback -->
+    <link rel="alternate" hreflang="en-IN" href="https://360jobai.com/" />
+    <link rel="alternate" hreflang="en" href="https://360jobai.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://360jobai.com/" />
+
+    <!-- Google Search Console ownership verification -->
+    <meta name="google-site-verification" content="SmBTSEMWKLka8oyvCilJTjg1M7YoAHmwCfw7YqNSWJQ" />
+    <meta name="google-site-verification" content="8842d3e40bb5ab13" />
+    <meta name="rating" content="general" />
+    <meta name="revisit-after" content="3 days" />
+    <meta name="language" content="English" />
+    <meta name="geo.region" content="IN" />
+    <meta name="geo.placename" content="Kochi, Kerala, India" />
+
+    <!-- ══════════════════════════════════════════════════════
+         OPEN GRAPH — SOCIAL SHARING
+    ══════════════════════════════════════════════════════ -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://360jobai.com" />
+    <meta property="og:title" content="360JobAI | #1 AI-Powered Job Portal in India" />
+    <meta property="og:description" content="India's most intelligent hiring platform. Discover AI-matched jobs, build a standout resume, bid on freelance projects, and accelerate your career with 360JobAI." />
+    <meta property="og:image" content="https://360jobai.com/logo.jpg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="360JobAI — AI-Powered Job Portal in India" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="360JobAI" />
+
+    <!-- ══════════════════════════════════════════════════════
+         TWITTER / X CARD
+    ══════════════════════════════════════════════════════ -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@threesixtyjobai" />
+    <meta name="twitter:creator" content="@threesixtyjobai" />
+    <meta name="twitter:title" content="360JobAI | #1 AI-Powered Job Portal in India" />
+    <meta name="twitter:description" content="Discover AI-matched jobs, build a standout resume, and win freelance projects across India. Join 250,000+ professionals on 360JobAI." />
+    <meta name="twitter:image" content="https://360jobai.com/logo.jpg" />
+    <meta name="twitter:image:alt" content="360JobAI Logo and Platform" />
+
+    <!-- ══════════════════════════════════════════════════════
+         PWA & THEME
+    ══════════════════════════════════════════════════════ -->
+    <meta name="theme-color" content="#7c3aed" />
+    <meta name="application-name" content="360JobAI" />
+    <meta name="apple-mobile-web-app-title" content="360JobAI" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta property="article:publisher" content="https://www.facebook.com/360jobai" />
+    <meta property="og:site_name" content="360JobAI" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- ══════════════════════════════════════════════════════
+         JSON-LD STRUCTURED DATA
+    ══════════════════════════════════════════════════════ -->
+
+    <!-- Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "360JobAI",
+      "alternateName": ["360jobai", "360 Job AI", "360Job AI", "360 JobAI", "Three Sixty Job AI"],
+      "url": "https://360jobai.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://360jobai.com/logo.jpg",
+        "width": 1024,
+        "height": 1024
+      },
+      "description": "360JobAI is India's leading AI-powered recruitment and career platform connecting job seekers with top employers through intelligent matching, resume building, and freelance bidding.",
+      "foundingDate": "2024",
+      "foundingLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "3rd Floor, J.C.Chambers, V8, near Donuts Factory, Main Avenue, Panampilly Nagar",
+          "addressLocality": "Kochi",
+          "addressRegion": "Kerala",
+          "postalCode": "682036",
+          "addressCountry": "IN"
+        }
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "availableLanguage": ["English", "Malayalam"]
+      },
+      "sameAs": [
+        "https://twitter.com/threesixtyjobai",
+        "https://linkedin.com/company/360jobai"
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      }
+    }
+    </script>
+
+    <!-- WebSite with SearchAction -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "360JobAI",
+      "url": "https://360jobai.com",
+      "description": "India's #1 AI-powered job portal and career platform",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://360jobai.com/jobs?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- SoftwareApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "360JobAI",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "url": "https://360jobai.com",
+      "description": "AI-powered job matching, resume builder, freelance marketplace, and career coaching platform for India's workforce.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "11",
+        "bestRating": "5"
+      },
+      "featureList": [
+        "AI-Powered Job Matching",
+        "Smart Resume Builder",
+        "Freelance Bid Marketplace",
+        "Real-time Job Alerts",
+        "Career Analytics Dashboard",
+        "AI Cover Letter Generator"
+      ]
+    }
+    </script>
+    <!-- ANTI-WATERMARK NUCLEAR SHIELD -->
+    <style>
+      /* Forcefully hide any links to Medo/Miaoda to eradicate the platform watermark */
+      a[href*="medo.dev"], 
+      a[href*="miaoda.ai"], 
+      a[href*="miaoda"] {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+    </style>
+    <!-- ══════════════════════════════════════════════════════
+         STATIC JSON-LD FOR INSTANT GOOGLE RECOGNITION
+    ══════════════════════════════════════════════════════ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://360jobai.com/#website",
+          "url": "https://360jobai.com",
+          "name": "360JobAI",
+          "alternateName": ["360jobai", "360 job ai", "360 JobAI", "Three Sixty Job AI"],
+          "description": "India's leading AI-powered recruitment platform. Connect top talent with top employers using intelligent job matching.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://360jobai.com/jobs?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://360jobai.com/#organization",
+          "name": "360JobAI",
+          "url": "https://360jobai.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://360jobai.com/logo.jpg",
+            "width": 1024,
+            "height": 1024
+          },
+          "sameAs": [
+            "https://linkedin.com/company/360jobai",
+            "https://twitter.com/threesixtyjobai",
+            "https://facebook.com/360jobai"
+          ]
+        }
+      ]
+    }
+    </script>
+    <!-- SwG (Subscribe with Google) — to be re-enabled after domain is
+         registered in Google Publisher Center (publishercenter.google.com).
+         Removed temporarily: the unregistered domain causes unhandled promise
+         rejections from swg-basic.js that trigger the app crash overlay. -->
+
+    <!-- ══════════════════════════════════════════════════════
+         ONESIGNAL WEB SDK
+         App ID: 8c451a62-9be4-4fd3-a349-9134f185c421
+         The deferred array pattern ensures the SDK init callback is queued
+         safely even if the async script hasn't finished loading yet.
+    ══════════════════════════════════════════════════════ -->
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+    </script>
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js', { scope: '/' })
+            .catch(() => {});
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N6ZCN7XW"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+    <!--
+      Rich noscript fallback — rendered by Googlebot's first-pass crawl (before JS rendering)
+      and by any user with JavaScript disabled. Ensures key page content, navigation links,
+      and structured information are visible to search engines even without JS execution.
+    -->
+    <noscript>
+      <style>
+        .ns-wrap{font-family:system-ui,sans-serif;max-width:960px;margin:0 auto;padding:24px 16px;color:#1a1a2e;background:#fff}
+        .ns-hero{background:#7c3aed;color:#fff;padding:40px 24px;border-radius:12px;margin-bottom:32px;text-align:center}
+        .ns-hero h1{margin:0 0 12px;font-size:2rem;font-weight:800}
+        .ns-hero p{margin:0 0 20px;font-size:1.1rem;opacity:.9}
+        .ns-hero a{background:#fff;color:#7c3aed;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:1rem}
+        .ns-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:32px}
+        .ns-card{border:1px solid #e2e8f0;border-radius:10px;padding:20px}
+        .ns-card h2{margin:0 0 8px;font-size:1.1rem;color:#7c3aed}
+        .ns-card p{margin:0;font-size:.9rem;color:#4a5568;line-height:1.5}
+        .ns-nav{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+        .ns-nav a{color:#7c3aed;text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 16px;border:1px solid #7c3aed;border-radius:6px}
+        .ns-footer{color:#718096;font-size:.85rem;text-align:center;border-top:1px solid #e2e8f0;padding-top:16px}
+      </style>
+      <div class="ns-wrap">
+        <div class="ns-hero">
+          <h1>360JobAI — India's #1 AI-Powered Job Portal</h1>
+          <p>Find your dream job with AI-powered matching, build a standout resume, and bid on freelance projects across India.</p>
+          <a href="/jobs">Browse Jobs</a>
+        </div>
+        <nav class="ns-nav" aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="/jobs">Jobs</a>
+          <a href="/freelance">Freelance Projects</a>
+          <a href="/companies">Companies</a>
+          <a href="/salary-insights">Salary Insights</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/register">Register Free</a>
+        </nav>
+        <div class="ns-grid">
+          <div class="ns-card">
+            <h2>AI Job Matching</h2>
+            <p>Our AI engine matches your skills and experience to the best-fit job listings across India's top employers.</p>
+          </div>
+          <div class="ns-card">
+            <h2>Smart Resume Builder</h2>
+            <p>Build an ATS-optimised resume with AI suggestions tailored to the roles you are targeting.</p>
+          </div>
+          <div class="ns-card">
+            <h2>Freelance Marketplace</h2>
+            <p>Browse and bid on freelance projects from verified clients. Get paid securely through the platform.</p>
+          </div>
+          <div class="ns-card">
+            <h2>Career Analytics</h2>
+            <p>Real-time salary insights, skill gap analysis, and career path recommendations powered by AI.</p>
+          </div>
+          <div class="ns-card">
+            <h2>150,000+ Active Jobs</h2>
+            <p>From IT and engineering to marketing and design, find verified job listings updated every day.</p>
+          </div>
+          <div class="ns-card">
+            <h2>Live Bid Marketplace</h2>
+            <p>Employers post projects with budgets; freelancers bid in real time. Transparent, fast, and fair.</p>
+          </div>
+        </div>
+        <p class="ns-footer">
+          © 2024 360JobAI · 3rd Floor J.C.Chambers, Panampilly Nagar, Kochi, Kerala 682036, India ·
+          <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a>
+        </p>
+      </div>
+    </noscript>
+
+    <!-- Pre-React loading state (App Shell / Prerendered Hero) -->
+    <div id="root">
+      <style>
+        .shell-hero {
+          position: relative;
+          min-height: 90vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding-top: 6rem;
+          padding-bottom: 4rem;
+          background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+          overflow: hidden;
+          font-family: system-ui, sans-serif;
+          color: white;
+          text-align: center;
+        }
+        .shell-hero .grid-bg {
+          position: absolute; inset: 0;
+          /* Inline SVG grid — eliminates the /grid-pattern.svg network request (was 404 → wasted RTT) */
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M 60 0 L 0 0 0 60' fill='none' stroke='rgba(255,255,255,0.15)' stroke-width='1'/%3E%3C/svg%3E");
+          background-size: 60px 60px;
+          opacity: 0.2; pointer-events: none;
+        }
+        .shell-content {
+          position: relative; z-index: 10;
+          max-width: 1400px; margin: 0 auto; padding: 0 16px;
+        }
+        .shell-badge {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+          border-radius: 9999px; padding: 6px 16px; font-size: 0.875rem; font-weight: 500;
+          margin-bottom: 32px; backdrop-filter: blur(4px);
+        }
+        .shell-h1 {
+          font-size: 2.25rem; font-weight: 800; letter-spacing: -0.025em;
+          line-height: 1.1; margin: 0 0 24px; text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .shell-h1 span {
+          background: linear-gradient(to right, #06b6d4, #67e8f9);
+          -webkit-background-clip: text;
+          color: transparent;
+        }
+        .shell-p {
+          font-size: 1rem; color: rgba(255,255,255,0.9);
+          max-width: 42rem; margin: 0 auto 40px; line-height: 1.6;
+        }
+        .shell-spinner {
+          width: 32px; height: 32px; margin: 0 auto;
+          border: 3px solid rgba(255, 255, 255, 0.1); border-radius: 50%;
+          border-top-color: #fff; animation: spin 1s ease-in-out infinite;
+        }
+        @media (min-width: 768px) {
+          .shell-hero { min-height: 100vh; }
+          .shell-h1 { font-size: 3.75rem; }
+          .shell-p { font-size: 1.25rem; }
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+      </style>
+      <div class="shell-hero">
+        <div class="grid-bg"></div>
+        <div class="shell-content">
+          <div class="shell-badge">
+            <span style="width:8px;height:8px;border-radius:50%;background:#4ade80;"></span>
+            250K+ Professionals Joined
+          </div>
+          <h1 class="shell-h1">
+            Find a Job in <br style="display:block" /><span>5 Minutes.</span>
+          </h1>
+          <p class="shell-p">
+            India's smartest AI engine scans thousands of roles in real-time, matches your skills instantly, and helps you apply — one click, zero hassle.
+          </p>
+          <div class="shell-spinner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Catch any JS crash before React mounts and display it instead of blank white -->
+    <script>
+      window.__appStarted = false;
+      window.onerror = function(msg, src, line, col, err) {
+        if (window.__appStarted) return false;
+        var root = document.getElementById('root');
+        if (root) {
+          root.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;background:#0f0f0f;color:#e5e5e5;font-family:system-ui,sans-serif;padding:24px;gap:12px;">'
+            + '<div style="font-size:2.5rem;">⚠️</div>'
+            + '<h2 style="margin:0;font-size:1.3rem;font-weight:700;">Something went wrong</h2>'
+            + '<p style="color:#888;text-align:center;max-width:380px;margin:0;font-size:0.85rem;">' + String(msg).substring(0, 200) + '</p>'
+            + '<a href="/" onclick="location.reload();return false;" style="margin-top:8px;padding:10px 24px;background:#7c3aed;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;">Reload</a>'
+            + '</div>';
+        }
+      };
+      window.addEventListener('unhandledrejection', function(e) {
+        if (window.__appStarted) return;
+        var msg = (e.reason && (e.reason.message || String(e.reason))) || 'Unhandled error';
+        // Ignore known third-party library rejections that are non-fatal
+        var ignored = [
+          'news.google.com',       // SwG: domain not yet in Publisher Center
+          'messaging/unsupported-browser', // Firebase: browser lacks Push API
+          'Load failed',           // SwG network fetch on unconfigured domain
+        ];
+        for (var i = 0; i < ignored.length; i++) {
+          if (msg.indexOf(ignored[i]) !== -1) return;
+        }
+        window.onerror(msg, '', 0, 0, e.reason);
+      });
+    </script>
+
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- ══════════════════════════════════════════════════════
+         DEFERRED THIRD-PARTY SCRIPTS (GTM & Google Ads)
+    ══════════════════════════════════════════════════════ -->
+    <script>
+      window.addEventListener('load', function() {
+        // Reduced to 4 seconds to push script execution way past the Critical Rendering Path (LCP, FCP).
+        setTimeout(function() {
+          // GTM
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-N6ZCN7XW');
+
+          // Google Ads
+          var script = document.createElement('script');
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18275641816';
+          script.async = true;
+          document.body.appendChild(script);
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'AW-18275641816');
+        }, 4000); 
+      });
+    </script>
+  </body>
+</html>

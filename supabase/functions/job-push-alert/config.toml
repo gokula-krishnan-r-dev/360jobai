@@ -1,0 +1,2 @@
+[functions.job-push-alert]
+verify_jwt = false

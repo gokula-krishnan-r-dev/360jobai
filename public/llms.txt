@@ -1,0 +1,50 @@
+# 360JobAI
+
+> India's #1 AI-powered job portal connecting top talent with top employers through intelligent job matching, smart resume building, freelance bidding, and real-time career analytics.
+
+## About
+
+360JobAI is an AI-driven recruitment and career platform based in Kochi, Kerala, India. It serves job seekers, freelancers, and employers with a suite of intelligent tools powered by machine learning and real-time data.
+
+- **Founded:** 2024
+- **Location:** 3rd Floor, J.C.Chambers, Panampilly Nagar, Kochi, Kerala 682036, India
+- **Website:** https://360jobai.com
+- **Users:** 250,000+ professionals across India
+
+## Core Features
+
+- **AI Job Matching** — Real-time matching of candidate profiles to verified job listings
+- **Smart Resume Builder** — ATS-optimised resume generation with AI suggestions
+- **Freelance Marketplace** — Live bid marketplace for freelance projects with verified clients
+- **Career Analytics** — Salary insights, skill gap analysis, and career path recommendations
+- **Job Alerts** — Real-time notifications for new matching roles
+- **AI Cover Letter Generator** — Role-specific cover letters generated in seconds
+- **Micro-Task Marketplace** — Earn rewards by completing short professional tasks
+- **AI Career Coach** — Chat-based career guidance powered by large language models
+
+## Key Pages
+
+- [Home](https://360jobai.com/)
+- [Jobs](https://360jobai.com/jobs)
+- [Freelance Projects](https://360jobai.com/freelance)
+- [Companies](https://360jobai.com/companies)
+- [Salary Insights](https://360jobai.com/salary-insights)
+- [Pricing](https://360jobai.com/pricing)
+- [AI Resume Builder](https://360jobai.com/resume-builder)
+- [About](https://360jobai.com/about)
+- [Contact](https://360jobai.com/contact)
+- [Privacy Policy](https://360jobai.com/privacy)
+- [Terms of Service](https://360jobai.com/terms)
+
+## Content
+
+- [Blog](https://360jobai.com/blog)
+- [FAQ](https://360jobai.com/faq)
+- [Sitemap](https://360jobai.com/sitemap.xml)
+
+## Contact
+
+- **Support:** Available via WhatsApp at https://wa.me/918956562443
+- **Twitter/X:** https://twitter.com/threesixtyjobai
+- **LinkedIn:** https://linkedin.com/company/360jobai
+- **Facebook:** https://facebook.com/360jobai

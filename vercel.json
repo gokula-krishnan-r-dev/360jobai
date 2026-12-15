@@ -1,0 +1,110 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(self)" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://miaoda-op-sourcecode.s3.us-west-2.amazonaws.com https://checkout.razorpay.com https://js.stripe.com https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://miaoda-op-sourcecode.s3.us-west-2.amazonaws.com https://miaoda-font.cdn.bcebos.com https://fonts.googleapis.com; font-src 'self' https://miaoda-font.cdn.bcebos.com https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://cgllthcndpakmetixgyq.supabase.co wss://cgllthcndpakmetixgyq.supabase.co https://ipapi.co https://api.stripe.com https://checkout.razorpay.com https://www.google-analytics.com https://ssl.google-analytics.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://region1.google-analytics.com; frame-src https://checkout.razorpay.com https://js.stripe.com https://www.googletagmanager.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    },
+    {
+      "source": "/firebase-messaging-sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Content-Type", "value": "application/manifest+json" }
+      ]
+    },
+    {
+      "source": "/(favicon.ico|favicon.png|logo192.png|logo.jpg|apple-touch-icon.png)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/splash/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(robots.txt|sitemap.xml|sitemap-index.xml|sitemap-static.xml|sitemap-jobs.xml|sitemap-freelance.xml|sitemap-freelancers.xml|news-sitemap.xml)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/(.*).json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/sitemap-live.xml",
+      "destination": "https://cgllthcndpakmetixgyq.supabase.co/functions/v1/dynamic-sitemap?type=all"
+    },
+    {
+      "source": "/sitemap-live-jobs.xml",
+      "destination": "https://cgllthcndpakmetixgyq.supabase.co/functions/v1/dynamic-sitemap?type=jobs"
+    },
+    {
+      "source": "/sitemap-live-freelance.xml",
+      "destination": "https://cgllthcndpakmetixgyq.supabase.co/functions/v1/dynamic-sitemap?type=freelance"
+    },
+    {
+      "source": "/sitemap-live-freelancers.xml",
+      "destination": "https://cgllthcndpakmetixgyq.supabase.co/functions/v1/dynamic-sitemap?type=freelancers"
+    },
+    {
+      "source": "/((?!api/.*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+

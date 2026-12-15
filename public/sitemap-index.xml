@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 360JobAI Sitemap Index
+     Static pages : sitemap-static.xml
+     Job listings : sitemap-jobs.xml  (29216 URLs)
+     Freelance    : sitemap-freelance.xml  (15819 URLs)
+     Freelancers  : sitemap-freelancers.xml  (6 URLs)
+     News         : news-sitemap.xml
+     Total        : 45041 entity URLs + static pages
+     Generated    : 2026-07-28
+-->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Static public routes -->
+  <sitemap>
+    <loc>https://360jobai.com/sitemap-static.xml</loc>
+    <lastmod>2026-07-28</lastmod>
+  </sitemap>
+
+  <!-- Active job listings -->
+  <sitemap>
+    <loc>https://360jobai.com/sitemap-jobs.xml</loc>
+    <lastmod>2026-06-28</lastmod>
+  </sitemap>
+
+  <!-- Open freelance projects -->
+  <sitemap>
+    <loc>https://360jobai.com/sitemap-freelance.xml</loc>
+    <lastmod>2026-06-28</lastmod>
+  </sitemap>
+
+  <!-- Public freelancer profiles -->
+  <sitemap>
+    <loc>https://360jobai.com/sitemap-freelancers.xml</loc>
+    <lastmod>2026-06-28</lastmod>
+  </sitemap>
+
+  <!-- Google News compatible news articles -->
+  <sitemap>
+    <loc>https://360jobai.com/news-sitemap.xml</loc>
+    <lastmod>2026-07-28</lastmod>
+  </sitemap>
+
+</sitemapindex>

@@ -1,0 +1,126 @@
+# =====================================================
+# 360JobAI — robots.txt
+# https://360jobai.com
+# Updated: 2026-06-28
+# =====================================================
+
+User-agent: *
+Allow: /
+
+# -- Private / authenticated routes -------------------
+# Auth flows
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /payment-success
+
+# Job-seeker dashboard (require login)
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /applications
+Disallow: /saved-jobs
+Disallow: /alerts
+Disallow: /resume
+Disallow: /referrals
+Disallow: /followed-companies
+Disallow: /my-bids
+Disallow: /wallet
+Disallow: /subscription
+Disallow: /skill-assessments
+Disallow: /my-badges
+Disallow: /interviews
+
+# Employer dashboard (require login + employer role)
+Disallow: /employer/dashboard
+Disallow: /employer/jobs
+Disallow: /employer/jobs/new
+Disallow: /employer/analytics
+Disallow: /employer/verification
+Disallow: /employer/hiring
+Disallow: /employer/company-profile
+
+# Freelance authenticated actions
+Disallow: /freelance/post
+Disallow: /freelance/my-projects
+Disallow: /freelance/saved
+
+# Messaging & notifications (private)
+Disallow: /messages
+Disallow: /messages/
+Disallow: /notification-preferences
+
+# AI chatbot session (private)
+Disallow: /chatbot
+
+# Admin
+Disallow: /admin/
+
+# -- Explicitly allow high-value public content -------
+Allow: /jobs$
+Allow: /jobs/
+Allow: /freelance$
+Allow: /freelance/
+Allow: /companies$
+Allow: /companies/
+Allow: /company/
+Allow: /freelancer/
+Allow: /bidding
+Allow: /leaderboard
+Allow: /refer
+Allow: /salary-insights
+Allow: /blog
+Allow: /blog/
+Allow: /starter-kit
+Allow: /pricing
+Allow: /register
+Allow: /about
+Allow: /contact
+Allow: /faq
+Allow: /terms
+Allow: /privacy
+Allow: /refund
+
+# -- Bot-specific rules --------------------------------
+# Google Image bot -- allow all images
+User-agent: Googlebot-Image
+Allow: /
+
+# Bing
+User-agent: Bingbot
+Crawl-delay: 2
+
+# Block bad / resource-hungry bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+# -- Crawl-delay (polite default) ---------------------
+Crawl-delay: 1
+
+# -- AI / LLM agent files ----------------------------
+# llms.txt — machine-readable summary for AI agents (spec: llmstxt.org)
+Allow: /llms.txt
+Allow: /llms-full.txt
+
+# -- Sitemaps -----------------------------------------
+# Sitemap index (references all sub-sitemaps)
+Sitemap: https://360jobai.com/sitemap.xml
+
+# Individual sub-sitemaps
+Sitemap: https://360jobai.com/sitemap-static.xml
+Sitemap: https://360jobai.com/sitemap-jobs.xml
+Sitemap: https://360jobai.com/sitemap-freelance.xml
+Sitemap: https://360jobai.com/sitemap-freelancers.xml
+Sitemap: https://360jobai.com/news-sitemap.xml
+
+# Live dynamic sitemap (real-time from Supabase Edge Function)
+# Uncomment to submit real-time crawl targets after new publications:
+# Sitemap: https://cgllthcndpakmetixgyq.supabase.co/functions/v1/dynamic-sitemap?type=all

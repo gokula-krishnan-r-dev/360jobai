@@ -1,0 +1,1 @@
+ALTER TYPE transaction_source_type ADD VALUE IF NOT EXISTS 'micro_task';
